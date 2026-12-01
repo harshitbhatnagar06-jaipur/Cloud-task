@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudTask</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CloudTask ☁️</h1>
+            <p>Your tasks, organized in the cloud.</p>
+        </header>
+
+        <section class="task-input">
+            <input type="text" id="taskInput" placeholder="Enter a new task...">
+
+            <select id="priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <button onclick="addTask()">Add Task</button>
+        </section>
+
+        <section class="stats">
+            <div class="card">
+                <h2 id="totalTasks">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="card">
+                <h2 id="completedTasks">0</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="card">
+                <h2 id="pendingTasks">0</h2>
+                <p>Pending</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>My Tasks</h2>
+            <ul id="taskList"></ul>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
