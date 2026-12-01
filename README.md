@@ -15,6 +15,17 @@ A cloud-based task management application with secure user authentication and pe
 - Persistent cloud database storage
 - Automatic deployment through GitHub
 
+## 📸 Application Screenshots
+
+### Login and Registration
+
+![CloudTask Login](login.png)
+
+### Task Management Dashboard
+
+![CloudTask Dashboard](dashboard.png)
+
+
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
