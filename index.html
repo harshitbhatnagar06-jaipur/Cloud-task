@@ -8,14 +8,43 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
+
+    <!-- Authentication Section -->
+    <div class="container" id="authSection">
+        <h1>CloudTask ☁️</h1>
+        <p>Organize your tasks securely in the cloud.</p>
+
+        <div class="auth-box">
+            <h2>Welcome to CloudTask</h2>
+
+            <input type="email" id="email"
+                placeholder="Enter your email">
+
+            <input type="password" id="password"
+                placeholder="Enter your password">
+
+            <button onclick="login()">Login</button>
+
+            <button onclick="signup()">Create Account</button>
+
+            <p id="authMessage"></p>
+        </div>
+    </div>
+
+    <!-- Task Dashboard -->
+    <div class="container" id="dashboard"
+         style="display: none;">
+
         <header>
             <h1>CloudTask ☁️</h1>
             <p>Your tasks, organized in the cloud.</p>
+            <p id="userEmail"></p>
+            <button onclick="logout()">Logout</button>
         </header>
 
         <section class="task-input">
-            <input type="text" id="taskInput" placeholder="Enter a new task...">
+            <input type="text" id="taskInput"
+                placeholder="Enter a new task...">
 
             <select id="priority">
                 <option value="Low">Low</option>
@@ -47,9 +76,11 @@
             <h2>My Tasks</h2>
             <ul id="taskList"></ul>
         </section>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
+
 </body>
 </html>

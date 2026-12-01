@@ -115,3 +115,81 @@ button:hover {
         flex-direction: column;
     }
 }
+
+
+
+/* Authentication Section */
+
+#authSection {
+    max-width: 450px;
+    margin: 80px auto;
+    text-align: center;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.auth-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 25px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.auth-box h2 {
+    margin-bottom: 25px;
+    color: #1e293b;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.auth-box input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-box button:hover {
+    background: #1d4ed8;
+}
+
+#authMessage {
+    font-size: 14px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+#userEmail {
+    color: #64748b;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+button[onclick="logout()"] {
+    background: #ef4444;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}

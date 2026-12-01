@@ -1,3 +1,5 @@
+
+// Supabase Configuration
 const SUPABASE_URL = "https://rijsgdnpdmvlrhjwzqyh.supabase.co";
 const SUPABASE_KEY = "sb_publishable__O-7kyKB1JPAaIuARYGGbA_m7_JhfGK";
 
@@ -7,139 +9,228 @@ const supabaseClient = supabase.createClient(
 );
 
 let tasks = [];
+let currentUser = null;
 
+// Register New User
+async function signup() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("authMessage");
+
+    if (!email || password.length < 6) {
+        message.textContent = "Enter a valid email and a password of at least 6 characters.";
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = data.session
+        ? "Account created successfully!"
+        : "Check your email to confirm your account.";
+}
+
+// Login User
+async function login() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("authMessage");
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+    } else {
+        message.textContent = "";
+    }
+}
+
+// Logout User
+async function logout() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+    }
+}
+
+// Display Login Page
+function showLogin() {
+    currentUser = null;
+    tasks = [];
+
+    document.getElementById("authSection").style.display = "block";
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("password").value = "";
+    document.getElementById("userEmail").textContent = "";
+
+    renderTasks();
+}
+
+// Display Dashboard
+function showDashboard(user) {
+    currentUser = user;
+
+    document.getElementById("authSection").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("userEmail").textContent = user.email;
+
+    loadTasks();
+}
+
+// Load Private Tasks
 async function loadTasks() {
+    if (!currentUser) return;
+
+    const userId = currentUser.id;
+
     const { data, error } = await supabaseClient
         .from("tasks")
         .select("*")
+        .eq("user_id", userId)
         .order("id", { ascending: false });
 
+    if (currentUser?.id !== userId) return;
+
     if (error) {
-        console.error("Error loading tasks:", error.message);
+        console.error(error);
         alert("Could not load tasks from cloud.");
         return;
     }
 
-    tasks = data;
-    displayTasks();
+    tasks = data || [];
+    renderTasks();
 }
 
+// Add New Task
 async function addTask() {
-    const input = document.getElementById("taskInput");
-    const priority = document.getElementById("priority").value;
-    const taskName = input.value.trim();
+    if (!currentUser) return;
 
-    if (taskName === "") {
-        alert("Please enter a task!");
+    const input = document.getElementById("taskInput");
+    const taskName = input.value.trim();
+    const priority = document.getElementById("priority").value;
+
+    if (!taskName) {
+        alert("Please enter a task.");
         return;
     }
 
-    const { data, error } = await supabaseClient
+    const { error } = await supabaseClient
         .from("tasks")
-        .insert([
-            {
-                task_name: taskName,
-                priority: priority,
-                completed: false
-            }
-        ])
-        .select();
+        .insert({
+            task_name: taskName,
+            priority: priority,
+            completed: false,
+            user_id: currentUser.id
+        });
 
     if (error) {
-        console.error("Error adding task:", error.message);
-        alert("Task could not be saved to the cloud.");
+        alert(error.message);
         return;
     }
 
-    tasks.unshift(data[0]);
     input.value = "";
-    displayTasks();
+    loadTasks();
 }
 
-function displayTasks() {
+// Complete or Undo Task
+async function toggleTask(id, completed) {
+    if (!currentUser) return;
+
+    const { error } = await supabaseClient
+        .from("tasks")
+        .update({ completed: !completed })
+        .eq("id", id)
+        .eq("user_id", currentUser.id);
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    loadTasks();
+}
+
+// Delete Task
+async function deleteTask(id) {
+    if (!currentUser) return;
+
+    const { error } = await supabaseClient
+        .from("tasks")
+        .delete()
+        .eq("id", id)
+        .eq("user_id", currentUser.id);
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    loadTasks();
+}
+
+// Display Tasks Safely
+function renderTasks() {
     const taskList = document.getElementById("taskList");
-    taskList.innerHTML = "";
+    taskList.replaceChildren();
 
     tasks.forEach(task => {
         const li = document.createElement("li");
+        const name = document.createElement("span");
 
-        const taskText = document.createElement("span");
-        taskText.textContent = `${task.task_name} (${task.priority})`;
+        name.textContent = `${task.task_name} (${task.priority})`;
 
         if (task.completed) {
-            taskText.classList.add("completed");
+            name.style.textDecoration = "line-through";
         }
 
         const buttons = document.createElement("div");
 
         const doneButton = document.createElement("button");
         doneButton.textContent = task.completed ? "Undo" : "Done";
-        doneButton.onclick = () => toggleTask(task.id);
+        doneButton.onclick = () => toggleTask(task.id, task.completed);
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
-        deleteButton.classList.add("delete-btn");
+        deleteButton.className = "delete-btn";
+        deleteButton.style.backgroundColor = "#ef4444";
         deleteButton.onclick = () => deleteTask(task.id);
 
-        buttons.appendChild(doneButton);
-        buttons.appendChild(deleteButton);
-
-        li.appendChild(taskText);
-        li.appendChild(buttons);
-
+        buttons.append(doneButton, deleteButton);
+        li.append(name, buttons);
         taskList.appendChild(li);
     });
 
     updateStats();
 }
 
-async function toggleTask(id) {
-    const task = tasks.find(task => task.id === id);
-
-    if (!task) return;
-
-    const newStatus = !task.completed;
-
-    const { error } = await supabaseClient
-        .from("tasks")
-        .update({ completed: newStatus })
-        .eq("id", id);
-
-    if (error) {
-        console.error("Error updating task:", error.message);
-        alert("Could not update task.");
-        return;
-    }
-
-    task.completed = newStatus;
-    displayTasks();
-}
-
-async function deleteTask(id) {
-    const { error } = await supabaseClient
-        .from("tasks")
-        .delete()
-        .eq("id", id);
-
-    if (error) {
-        console.error("Error deleting task:", error.message);
-        alert("Could not delete task.");
-        return;
-    }
-
-    tasks = tasks.filter(task => task.id !== id);
-    displayTasks();
-}
-
+// Update Dashboard Statistics
 function updateStats() {
-    document.getElementById("totalTasks").textContent = tasks.length;
-
     const completed = tasks.filter(task => task.completed).length;
 
+    document.getElementById("totalTasks").textContent = tasks.length;
     document.getElementById("completedTasks").textContent = completed;
     document.getElementById("pendingTasks").textContent =
         tasks.length - completed;
 }
 
-// Load cloud data when website opens
-loadTasks();
+// Monitor Authentication State
+supabaseClient.auth.onAuthStateChange((event, session) => {
+    setTimeout(() => {
+        if (session?.user) {
+            showDashboard(session.user);
+        } else {
+            showLogin();
+        }
+    }, 0);
+});
