@@ -316,3 +316,115 @@ button:disabled {
     }
 }
 
+/* Edit Task Button */
+
+.edit-btn {
+    background: #f59e0b;
+    color: white;
+    margin-left: 10px;
+}
+
+.edit-btn:hover {
+    background: #d97706;
+}
+
+/* Edit Task Dialog */
+
+#editTaskModal {
+    width: 90%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 30px;
+    border: none;
+    border-radius: 16px;
+    background: white;
+    color: #1e293b;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+#editTaskModal::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+#editTaskForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#editTaskForm h2 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+#editTaskForm label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#editTaskForm input,
+#editTaskForm select {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    padding: 12px;
+}
+
+#editTaskForm input:focus,
+#editTaskForm select:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    min-height: 44px;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.cancel-btn:hover {
+    background: #cbd5e1;
+}
+
+#editTaskMessage {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+#editTaskMessage:empty {
+    display: none;
+}
+
+/* Mobile Edit Task Design */
+
+@media (max-width: 768px) {
+
+    .edit-btn {
+        margin-left: 0;
+    }
+
+    #editTaskModal {
+        width: 92%;
+        padding: 22px;
+    }
+
+    #taskList li > div {
+        flex-wrap: wrap;
+    }
+}
+

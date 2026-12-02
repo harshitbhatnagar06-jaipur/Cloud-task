@@ -345,6 +345,96 @@ async function deleteTask(id) {
     loadTasks();
 }
 
+// Open Edit Task Dialog
+function openEditModal(id) {
+    if (!currentUser) return;
+
+    const task = tasks.find(
+        task => String(task.id) === String(id)
+    );
+
+    if (!task) return;
+
+    document.getElementById("editTaskId").value = task.id;
+    document.getElementById("editTaskName").value = task.task_name;
+    document.getElementById("editTaskPriority").value = task.priority;
+    document.getElementById("editTaskMessage").textContent = "";
+
+    document.getElementById("editTaskModal").showModal();
+}
+
+// Close Edit Task Dialog
+function closeEditModal() {
+    document.getElementById("editTaskModal").close();
+}
+
+// Save Edited Task
+async function saveEditedTask(event) {
+    event.preventDefault();
+
+    if (!currentUser) return;
+
+    const id = document.getElementById("editTaskId").value;
+    const taskName = document.getElementById("editTaskName").value.trim();
+    const priority = document.getElementById("editTaskPriority").value;
+    const message = document.getElementById("editTaskMessage");
+    const button = document.getElementById("saveEditButton");
+    const userId = currentUser.id;
+
+    if (button.disabled) return;
+
+    if (!taskName) {
+        message.style.color = "#ef4444";
+        message.textContent = "Please enter a task name.";
+        return;
+    }
+
+    if (!["Low", "Medium", "High"].includes(priority)) {
+        message.style.color = "#ef4444";
+        message.textContent = "Please select a valid priority.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    message.style.color = "#2563eb";
+    message.textContent = "Updating your task...";
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("tasks")
+            .update({
+                task_name: taskName,
+                priority: priority
+            })
+            .eq("id", id)
+            .eq("user_id", userId)
+            .select("id")
+            .single();
+
+        if (currentUser?.id !== userId) return;
+
+        if (error || !data) {
+            message.style.color = "#ef4444";
+            message.textContent = "Unable to update task.";
+            return;
+        }
+
+        closeEditModal();
+        await loadTasks();
+
+    } catch (error) {
+        message.style.color = "#ef4444";
+        message.textContent = "Connection error. Please try again.";
+        console.error(error);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Save Changes";
+    }
+}
+
 // Display Tasks Safely
 function renderTasks() {
     const taskList = document.getElementById("taskList");
@@ -365,14 +455,17 @@ function renderTasks() {
         const doneButton = document.createElement("button");
         doneButton.textContent = task.completed ? "Undo" : "Done";
         doneButton.onclick = () => toggleTask(task.id, task.completed);
-
+const editButton = document.createElement("button");
+editButton.textContent = "Edit";
+editButton.className = "edit-btn";
+editButton.onclick = () => openEditModal(task.id);
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
         deleteButton.style.backgroundColor = "#ef4444";
         deleteButton.onclick = () => deleteTask(task.id);
 
-        buttons.append(doneButton, deleteButton);
+       buttons.append(doneButton, editButton, deleteButton);
         li.append(name, buttons);
         taskList.appendChild(li);
     });
@@ -400,3 +493,6 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
         }
     }, 0);
 });
+// Handle Edit Task Form Submission
+document.getElementById("editTaskForm")
+    .addEventListener("submit", saveEditedTask);
