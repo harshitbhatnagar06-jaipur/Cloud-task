@@ -193,3 +193,126 @@ button[onclick="logout()"] {
     border: none;
     cursor: pointer;
 }
+
+
+/* Improved Responsive Design */
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#userEmail {
+    overflow-wrap: anywhere;
+}
+
+#taskList li span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#taskList li > div {
+    flex-shrink: 0;
+}
+
+/* Tablet and Mobile Layout */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .task-input {
+        flex-direction: column;
+    }
+
+    .task-input input,
+    .task-input select,
+    .task-input button {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    #taskList li {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    #taskList li > div {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+    }
+
+    #taskList li button {
+        flex: 1;
+        min-height: 44px;
+    }
+
+    .delete-btn {
+        margin-left: 0;
+    }
+
+    #authSection {
+        width: 94%;
+        margin: 35px auto;
+        padding: 12px;
+    }
+
+    .auth-box {
+        padding: 22px;
+    }
+
+    .auth-box input,
+    .auth-box button {
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    #authMessage {
+        line-height: 1.5;
+    }
+}
+
+/* Extra Small Mobile Screens */
+
+@media (max-width: 380px) {
+
+    #authSection {
+        padding: 8px;
+    }
+
+    .auth-box {
+        padding: 16px;
+    }
+
+    .auth-box h2 {
+        font-size: 20px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+}
+
