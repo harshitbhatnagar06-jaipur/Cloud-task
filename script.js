@@ -285,7 +285,7 @@ async function addTask() {
     const input = document.getElementById("taskInput");
     const taskName = input.value.trim();
     const priority = document.getElementById("priority").value;
-
+const dueDate = document.getElementById("dueDate").value || null;
     if (!taskName) {
         alert("Please enter a task.");
         return;
@@ -296,6 +296,7 @@ async function addTask() {
         .insert({
             task_name: taskName,
             priority: priority,
+            due_date: dueDate,
             completed: false,
             user_id: currentUser.id
         });
@@ -306,6 +307,7 @@ async function addTask() {
     }
 
     input.value = "";
+    document.getElementById("dueDate").value = "";
     loadTasks();
 }
 
@@ -358,6 +360,7 @@ function openEditModal(id) {
     document.getElementById("editTaskId").value = task.id;
     document.getElementById("editTaskName").value = task.task_name;
     document.getElementById("editTaskPriority").value = task.priority;
+    document.getElementById("editTaskDueDate").value = task.due_date || "";
     document.getElementById("editTaskMessage").textContent = "";
 
     document.getElementById("editTaskModal").showModal();
@@ -377,6 +380,7 @@ async function saveEditedTask(event) {
     const id = document.getElementById("editTaskId").value;
     const taskName = document.getElementById("editTaskName").value.trim();
     const priority = document.getElementById("editTaskPriority").value;
+    const dueDate = document.getElementById("editTaskDueDate").value || null;
     const message = document.getElementById("editTaskMessage");
     const button = document.getElementById("saveEditButton");
     const userId = currentUser.id;
@@ -404,10 +408,13 @@ async function saveEditedTask(event) {
     try {
         const { data, error } = await supabaseClient
             .from("tasks")
-            .update({
-                task_name: taskName,
-                priority: priority
-            })
+           
+.update({
+    task_name: taskName,
+    priority: priority,
+    due_date: dueDate
+})
+
             .eq("id", id)
             .eq("user_id", userId)
             .select("id")
@@ -444,7 +451,21 @@ function renderTasks() {
         const li = document.createElement("li");
         const name = document.createElement("span");
 
-        name.textContent = `${task.task_name} (${task.priority})`;
+       
+name.textContent = `${task.task_name} (${task.priority})`;
+
+if (task.due_date) {
+    const deadline = document.createElement("small");
+
+    deadline.className = "task-deadline";
+
+    const [year, month, day] = task.due_date.split("-");
+
+    deadline.textContent = `📅 Due: ${day}/${month}/${year}`;
+
+    name.appendChild(deadline);
+}
+
 
         if (task.completed) {
             name.style.textDecoration = "line-through";

@@ -61,6 +61,14 @@
                 <option value="High">High</option>
             </select>
 
+<input
+    type="date"
+    id="dueDate"
+    aria-label="Task due date (optional)"
+    title="Due date (optional)"
+>
+
+
             <button onclick="addTask()">Add Task</button>
         </section>
 
@@ -113,6 +121,13 @@
             <option value="Medium">Medium</option>
             <option value="High">High</option>
         </select>
+
+<label for="editTaskDueDate">Due Date (Optional)</label>
+
+<input
+    type="date"
+    id="editTaskDueDate"
+>
 
         <p id="editTaskMessage" role="status"></p>
 

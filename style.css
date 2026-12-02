@@ -428,3 +428,54 @@ button:disabled {
     }
 }
 
+/* Task Deadline Styling */
+
+.task-deadline {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+/* Date Picker Styling */
+
+#dueDate {
+    flex: 0 1 auto;
+    min-width: 0;
+    background: white;
+    color: #1e293b;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.task-input {
+    flex-wrap: wrap;
+}
+
+#taskInput {
+    min-width: 0;
+}
+
+#editTaskDueDate {
+    width: 100%;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Mobile Deadline Design */
+
+@media (max-width: 768px) {
+
+    #dueDate {
+        width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .task-deadline {
+        font-size: 13px;
+        margin-top: 6px;
+    }
+}
+
