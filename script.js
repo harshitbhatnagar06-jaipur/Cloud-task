@@ -7,53 +7,168 @@ const supabaseClient = supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
-
 let tasks = [];
 let currentUser = null;
+let isSigningUp = false;
+let isLoggingIn = false;
 
-// Register New User
+ // Register New User
 async function signup() {
+    if (isSigningUp || isLoggingIn) return;
+
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
     const message = document.getElementById("authMessage");
+    const signupButton = document.querySelector('button[onclick="signup()"]');
 
-    if (!email || password.length < 6) {
-        message.textContent = "Enter a valid email and a password of at least 6 characters.";
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.textContent = "Please enter a valid email address.";
         return;
     }
 
-    const { data, error } = await supabaseClient.auth.signUp({
-        email,
-        password
-    });
-
-    if (error) {
-        message.textContent = error.message;
+    if (password.length < 6) {
+        message.textContent = "Password must contain at least 6 characters.";
         return;
     }
 
-    message.textContent = data.session
-        ? "Account created successfully!"
-        : "Check your email to confirm your account.";
+    isSigningUp = true;
+
+    if (signupButton) {
+        signupButton.disabled = true;
+        signupButton.textContent = "Creating account...";
+        signupButton.style.opacity = "0.6";
+        signupButton.style.cursor = "not-allowed";
+    }
+
+    message.style.color = "#2563eb";
+    message.textContent = "Creating your account. Please wait...";
+
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+                emailRedirectTo: "https://cloud-task-mu.vercel.app/"
+            }
+        });
+
+        if (error) {
+            message.style.color = "#ef4444";
+
+            if (error.code === "user_already_exists" ||
+                error.message.toLowerCase().includes("already registered")) {
+                message.textContent =
+                    "Please try logging in or check your email for confirmation.";
+            } else if (error.message.toLowerCase().includes("database error")) {
+                message.textContent =
+                    "Registration could not be completed. Check your inbox for a confirmation email before trying again.";
+            } else if (error.status === 429) {
+                message.textContent =
+                    "Too many requests. Please wait before trying again.";
+            } else {
+                message.textContent = error.message;
+            }
+
+            return;
+        }
+
+        message.style.color = "#16a34a";
+
+        message.textContent = data.session
+            ? "Account created successfully!"
+            : "Check your inbox and spam folder to confirm your email.";
+
+    } catch (error) {
+        message.style.color = "#ef4444";
+        message.textContent =
+            "Something went wrong. Please try again later.";
+        console.error(error);
+
+    } finally {
+        isSigningUp = false;
+
+        if (signupButton) {
+            signupButton.disabled = false;
+            signupButton.textContent = "Create Account";
+            signupButton.style.opacity = "1";
+            signupButton.style.cursor = "";
+        }
+    }
 }
+
 
 // Login User
 async function login() {
+    if (isLoggingIn || isSigningUp) return;
+
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
     const message = document.getElementById("authMessage");
+    const loginButton = document.querySelector('button[onclick="login()"]');
 
-    const { error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-    });
+    message.style.color = "#ef4444";
 
-    if (error) {
-        message.textContent = error.message;
-    } else {
-        message.textContent = "";
+    if (!email || !password) {
+        message.textContent = "Please enter your email and password.";
+        return;
+    }
+
+    isLoggingIn = true;
+
+    if (loginButton) {
+        loginButton.disabled = true;
+        loginButton.textContent = "Logging in...";
+        loginButton.style.opacity = "0.6";
+        loginButton.style.cursor = "not-allowed";
+    }
+
+    message.style.color = "#2563eb";
+    message.textContent = "Logging into your account...";
+
+    try {
+        const { error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) {
+            message.style.color = "#ef4444";
+
+            if (error.code === "email_not_confirmed") {
+                message.textContent =
+                    "Please verify your email. Check your inbox and spam folder.";
+            } else if (error.code === "invalid_credentials") {
+                message.textContent =
+                    "Incorrect email or password. Please try again.";
+            } else if (error.status === 429) {
+                message.textContent =
+                    "Too many attempts. Please wait and try again.";
+            } else {
+                message.textContent =
+                    "Login failed. Please try again.";
+            }
+        } else {
+            message.textContent = "";
+        }
+
+    } catch (error) {
+        message.style.color = "#ef4444";
+        message.textContent =
+            "Connection error. Please try again.";
+        console.error(error);
+
+    } finally {
+        isLoggingIn = false;
+
+        if (loginButton) {
+            loginButton.disabled = false;
+            loginButton.textContent = "Login";
+            loginButton.style.opacity = "1";
+            loginButton.style.cursor = "";
+        }
     }
 }
+
 
 // Logout User
 async function logout() {
