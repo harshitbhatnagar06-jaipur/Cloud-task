@@ -96,6 +96,57 @@ async function signup() {
     }
 }
 
+// Resend Verification Email
+async function resendVerification() {
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("authMessage");
+    const button = document.querySelector(
+        'button[onclick="resendVerification()"]'
+    );
+
+    if (button.disabled || isSigningUp || isLoggingIn) return;
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.style.color = "#ef4444";
+        message.textContent = "Please enter a valid email address.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+    message.style.color = "#2563eb";
+    message.textContent = "Sending verification email...";
+
+    try {
+        const { error } = await supabaseClient.auth.resend({
+            type: "signup",
+            email: email,
+            options: {
+                emailRedirectTo: "https://cloud-task-mu.vercel.app/"
+            }
+        });
+
+        if (error) {
+            message.style.color = "#ef4444";
+            message.textContent = error.status === 429
+                ? "Please wait before requesting another email."
+                : "Unable to resend email. Please try again later.";
+            return;
+        }
+
+        message.style.color = "#16a34a";
+        message.textContent =
+            "If your account needs verification, check your inbox and spam folder.";
+
+    } catch (error) {
+        message.style.color = "#ef4444";
+        message.textContent = "Connection error. Please try again.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Resend Verification Email";
+    }
+}
+
 
 // Login User
 async function login() {
