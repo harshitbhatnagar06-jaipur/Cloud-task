@@ -474,12 +474,60 @@ function getFilteredTasks() {
     });
 }
 
+// Sort Tasks
+function getSortedTasks(taskArray) {
+
+    const sortBy = document.getElementById("sortTasks").value;
+
+    const priorityOrder = {
+        High: 3,
+        Medium: 2,
+        Low: 1
+    };
+
+    return [...taskArray].sort((a, b) => {
+
+        switch (sortBy) {
+
+            case "newest":
+                return new Date(b.created_at) -
+                       new Date(a.created_at);
+
+            case "oldest":
+                return new Date(a.created_at) -
+                       new Date(b.created_at);
+
+            case "priority":
+                return priorityOrder[b.priority] -
+                       priorityOrder[a.priority];
+
+            case "deadline":
+                if (!a.due_date && !b.due_date) return 0;
+                if (!a.due_date) return 1;
+                if (!b.due_date) return -1;
+
+                return a.due_date.localeCompare(b.due_date);
+
+            case "az":
+                return a.task_name.localeCompare(b.task_name);
+
+            case "za":
+                return b.task_name.localeCompare(a.task_name);
+
+            default:
+                return 0;
+        }
+    });
+}
+
 // Display Tasks Safely
 function renderTasks() {
     const taskList = document.getElementById("taskList");
     taskList.replaceChildren();
 
-    const filteredTasks = getFilteredTasks();
+    
+const filteredTasks = getSortedTasks(getFilteredTasks());
+
 
 // Display Filter Results
 document.getElementById("filterResults").textContent =
@@ -580,6 +628,11 @@ document.getElementById("filterPriority")
 document.getElementById("filterStatus")
     .addEventListener("change", renderTasks);
 
+// Sorting Event Listener
+
+document.getElementById("sortTasks")
+    .addEventListener("change", renderTasks);
+
 // Reset All Task Filters
 
 document.getElementById("resetFilters")
@@ -590,6 +643,8 @@ document.getElementById("resetFilters")
         document.getElementById("filterPriority").value = "All";
 
         document.getElementById("filterStatus").value = "All";
+
+document.getElementById("sortTasks").value = "newest";
 
         renderTasks();
     });
