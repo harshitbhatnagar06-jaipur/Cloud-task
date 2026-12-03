@@ -584,3 +584,180 @@ button:disabled {
     }
 }
 
+/* Dark Mode Toggle Button */
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: #1e293b;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: background 0.3s, color 0.3s;
+}
+
+.theme-toggle:hover {
+    background: #334155;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Mobile Theme Toggle */
+
+@media (max-width: 768px) {
+    .theme-toggle {
+        position: relative;
+        display: block;
+        top: auto;
+        right: auto;
+        margin: 15px 15px 0 auto;
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+}
+
+/* ============================= */
+/* Complete Dark Mode Styling    */
+/* ============================= */
+
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+    color-scheme: dark;
+}
+
+/* Headings */
+
+body.dark-mode h1,
+body.dark-mode .card h2 {
+    color: #60a5fa;
+}
+
+body.dark-mode h2 {
+    color: #f1f5f9;
+}
+
+/* Secondary Text */
+
+body.dark-mode header p,
+body.dark-mode #userEmail,
+body.dark-mode .card p,
+body.dark-mode #authSection > p,
+body.dark-mode #filterResults,
+body.dark-mode .task-deadline {
+    color: #94a3b8;
+}
+
+/* Cards and Task List */
+
+body.dark-mode .card,
+body.dark-mode .auth-box,
+body.dark-mode #taskList li {
+    background: #1e293b;
+    color: #f1f5f9;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Input Fields and Dropdowns */
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+body.dark-mode input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus {
+    border-color: #60a5fa;
+    outline-color: #60a5fa;
+}
+
+/* Edit Task Dialog */
+
+body.dark-mode #editTaskModal {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+body.dark-mode #editTaskModal::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+body.dark-mode #editTaskModal label {
+    color: #cbd5e1;
+}
+
+/* Reset and Cancel Buttons */
+
+body.dark-mode #resetFilters,
+body.dark-mode .cancel-btn {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode #resetFilters:hover,
+body.dark-mode .cancel-btn:hover {
+    background: #475569;
+}
+
+/* Empty Task Message */
+
+body.dark-mode #taskList .empty-state {
+    background: #1e293b;
+    color: #94a3b8;
+}
+
+/* Completed Tasks */
+
+body.dark-mode .completed {
+    color: #94a3b8;
+}
+
+/* Light Mode Toggle Button */
+
+body.dark-mode .theme-toggle {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+body.dark-mode .theme-toggle:hover {
+    background: #cbd5e1;
+}
+
+/* Dark Mode Input and Filter Fix */
+
+body.dark-mode #searchTask,
+body.dark-mode #filterPriority,
+body.dark-mode #filterStatus,
+body.dark-mode #sortTasks,
+body.dark-mode #dueDate,
+body.dark-mode #editTaskDueDate,
+body.dark-mode #editTaskName,
+body.dark-mode #editTaskPriority {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+/* Dark Mode Dropdown Options */
+
+body.dark-mode select option {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+

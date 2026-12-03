@@ -648,3 +648,61 @@ document.getElementById("sortTasks").value = "newest";
 
         renderTasks();
     });
+
+// =============================
+// Dark Mode Functionality
+// =============================
+
+const themeToggle = document.getElementById("themeToggle");
+
+// Apply Selected Theme
+
+function applyTheme(theme) {
+
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark-mode", isDark);
+
+    themeToggle.textContent = isDark
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    themeToggle.setAttribute(
+        "aria-pressed",
+        String(isDark)
+    );
+}
+
+// Restore Saved Theme
+
+let savedTheme = "light";
+
+try {
+    savedTheme = localStorage.getItem("cloudtask-theme") || "light";
+} catch (error) {
+    console.warn("Theme storage unavailable.");
+}
+
+applyTheme(savedTheme);
+
+// Theme Toggle Event Listener
+
+themeToggle.addEventListener("click", () => {
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    const newTheme = isDark ? "light" : "dark";
+
+    applyTheme(newTheme);
+
+    try {
+        localStorage.setItem("cloudtask-theme", newTheme);
+    } catch (error) {
+        console.warn("Unable to save theme preference.");
+    }
+});
