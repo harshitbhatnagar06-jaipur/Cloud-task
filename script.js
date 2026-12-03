@@ -520,6 +520,66 @@ function getSortedTasks(taskArray) {
     });
 }
 
+// Smart Deadline Calculation
+
+function getDeadlineStatus(task) {
+
+    if (!task.due_date) return null;
+
+    if (task.completed) {
+        return {
+            label: "Completed",
+            className: "deadline-completed"
+        };
+    }
+
+    const today = new Date();
+
+    const todayUTC = Date.UTC(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+    );
+
+    const [year, month, day] =
+        task.due_date.split("-").map(Number);
+
+    const dueUTC = Date.UTC(year, month - 1, day);
+
+    const daysRemaining = Math.round(
+        (dueUTC - todayUTC) / 86400000
+    );
+
+    if (daysRemaining < 0) {
+        const days = Math.abs(daysRemaining);
+
+        return {
+            label: `${days} ${days === 1 ? "day" : "days"} overdue`,
+            className: "deadline-overdue"
+        };
+    }
+
+    if (daysRemaining === 0) {
+        return {
+            label: "Due Today",
+            className: "deadline-today"
+        };
+    }
+
+    if (daysRemaining === 1) {
+        return {
+            label: "Due Tomorrow",
+            className: "deadline-tomorrow"
+        };
+    }
+
+    return {
+        label: `${daysRemaining} days remaining`,
+        className: "deadline-upcoming"
+    };
+}
+
+
 // Display Tasks Safely
 function renderTasks() {
     const taskList = document.getElementById("taskList");
@@ -563,6 +623,20 @@ if (task.due_date) {
     deadline.textContent = `📅 Due: ${day}/${month}/${year}`;
 
     name.appendChild(deadline);
+    // Smart Deadline Indicator
+
+const status = getDeadlineStatus(task);
+
+if (status) {
+
+    const indicator = document.createElement("small");
+
+    indicator.className = `deadline-indicator ${status.className}`;
+
+    indicator.textContent = status.label;
+
+    name.appendChild(indicator);
+}
 }
 
 

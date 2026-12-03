@@ -761,3 +761,79 @@ body.dark-mode select option {
     color: #f1f5f9;
 }
 
+
+
+/* Smart Deadline Indicators */
+
+.deadline-indicator {
+    display: block;
+    width: fit-content;
+    margin-top: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Overdue */
+
+.deadline-overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Due Today */
+
+.deadline-today {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Due Tomorrow */
+
+.deadline-tomorrow {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+/* Upcoming Deadline */
+
+.deadline-upcoming {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Completed Deadline */
+
+.deadline-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Dark Mode Deadline Indicators */
+
+body.dark-mode .deadline-overdue {
+    background: #450a0a;
+    color: #fca5a5;
+}
+
+body.dark-mode .deadline-today {
+    background: #422006;
+    color: #fde68a;
+}
+
+body.dark-mode .deadline-tomorrow {
+    background: #431407;
+    color: #fdba74;
+}
+
+body.dark-mode .deadline-upcoming {
+    background: #172554;
+    color: #93c5fd;
+}
+
+body.dark-mode .deadline-completed {
+    background: #052e16;
+    color: #86efac;
+}
+
