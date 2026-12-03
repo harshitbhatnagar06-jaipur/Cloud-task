@@ -84,22 +84,97 @@
             <button onclick="addTask()">Add Task</button>
         </section>
 
-        <section class="stats">
-            <div class="card">
-                <h2 id="totalTasks">0</h2>
-                <p>Total Tasks</p>
-            </div>
+      
+<!-- Professional Dashboard Statistics -->
 
-            <div class="card">
-                <h2 id="completedTasks">0</h2>
-                <p>Completed</p>
-            </div>
+<section class="stats">
 
-            <div class="card">
-                <h2 id="pendingTasks">0</h2>
-                <p>Pending</p>
-            </div>
-        </section>
+    <!-- Total Tasks Card -->
+
+    <div class="card stat-total">
+
+        <div class="stat-icon" aria-hidden="true">
+            📋
+        </div>
+
+        <h2 id="totalTasks">0</h2>
+
+        <p class="stat-label">Total Tasks</p>
+
+        <small class="stat-description">
+            All your tasks
+        </small>
+
+    </div>
+
+    <!-- Completed Tasks Card -->
+
+    <div class="card stat-completed">
+
+        <div class="stat-icon" aria-hidden="true">
+            ✓
+        </div>
+
+        <h2 id="completedTasks">0</h2>
+
+        <p class="stat-label">Completed</p>
+
+        <small class="stat-description">
+            Successfully finished
+        </small>
+
+    </div>
+
+    <!-- Pending Tasks Card -->
+
+    <div class="card stat-pending">
+
+        <div class="stat-icon" aria-hidden="true">
+            ◷
+        </div>
+
+        <h2 id="pendingTasks">0</h2>
+
+        <p class="stat-label">Pending</p>
+
+        <small class="stat-description">
+            Awaiting completion
+        </small>
+
+    </div>
+
+</section>
+
+
+<!-- Task Completion Progress -->
+
+<section class="progress-card">
+
+    <div class="progress-header">
+        <h3>Task Completion Progress</h3>
+
+        <span id="progressPercentage">0%</span>
+    </div>
+
+    <div class="progress-track"
+         id="taskProgress"
+         role="progressbar"
+         aria-label="Task completion progress"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="0">
+
+        <div id="progressFill"
+             class="progress-fill">
+        </div>
+
+    </div>
+
+    <p id="progressText">
+        0 of 0 tasks completed
+    </p>
+
+</section>
 
         <section>
             <h2>My Tasks</h2>

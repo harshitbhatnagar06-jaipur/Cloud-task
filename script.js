@@ -607,11 +607,41 @@ if (filteredTasks.length === 0) {
 }
 
     filteredTasks.forEach(task => {
-        const li = document.createElement("li");
-        const name = document.createElement("span");
+       const li = document.createElement("li");
+
+li.className = `task-card task-priority-${task.priority.toLowerCase()}`;
+
+if (task.completed) {
+    li.classList.add("task-completed");
+}
+
+const name = document.createElement("div");
+
+name.className = "task-content";
 
        
-name.textContent = `${task.task_name} (${task.priority})`;
+
+// Task Name and Priority Badge
+
+const taskTitle = document.createElement("span");
+
+taskTitle.className = "task-title";
+taskTitle.textContent = task.task_name;
+
+const priorityBadge = document.createElement("span");
+
+priorityBadge.className = `priority-badge priority-${task.priority.toLowerCase()}`;
+
+priorityBadge.textContent = task.priority;
+
+const taskHeader = document.createElement("div");
+
+taskHeader.className = "task-header";
+
+taskHeader.append(taskTitle, priorityBadge);
+
+name.appendChild(taskHeader);
+
 
 if (task.due_date) {
     const deadline = document.createElement("small");
@@ -640,23 +670,26 @@ if (status) {
 }
 
 
-        if (task.completed) {
-            name.style.textDecoration = "line-through";
-        }
+      if (task.completed) {
+    taskTitle.classList.add("completed-title");
+}
 
         const buttons = document.createElement("div");
-
+buttons.className = "task-actions";
         const doneButton = document.createElement("button");
-        doneButton.textContent = task.completed ? "Undo" : "Done";
+        doneButton.textContent = task.completed ? "↶ Undo" : "✓ Done";
+
+doneButton.className = task.completed
+    ? "task-action-btn undo-btn"
+    : "task-action-btn done-btn";
         doneButton.onclick = () => toggleTask(task.id, task.completed);
 const editButton = document.createElement("button");
-editButton.textContent = "Edit";
-editButton.className = "edit-btn";
+editButton.textContent = "✎ Edit";
+editButton.className = "task-action-btn edit-btn";
 editButton.onclick = () => openEditModal(task.id);
         const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "delete-btn";
-        deleteButton.style.backgroundColor = "#ef4444";
+      deleteButton.textContent = "✕ Delete";
+deleteButton.className = "task-action-btn delete-btn";
         deleteButton.onclick = () => deleteTask(task.id);
 
        buttons.append(doneButton, editButton, deleteButton);
@@ -667,15 +700,50 @@ editButton.onclick = () => openEditModal(task.id);
     updateStats();
 }
 
-// Update Dashboard Statistics
-function updateStats() {
-    const completed = tasks.filter(task => task.completed).length;
 
-    document.getElementById("totalTasks").textContent = tasks.length;
+function updateStats() {
+
+    const total = tasks.length;
+
+    const completed = tasks.filter(
+        task => task.completed
+    ).length;
+
+    const pending = total - completed;
+
+    // Update Statistics Cards
+
+    document.getElementById("totalTasks").textContent = total;
+
     document.getElementById("completedTasks").textContent = completed;
-    document.getElementById("pendingTasks").textContent =
-        tasks.length - completed;
+
+    document.getElementById("pendingTasks").textContent = pending;
+
+    // Calculate Completion Percentage
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    // Update Progress Bar
+
+    document.getElementById("progressPercentage").textContent =
+        `${percentage}%`;
+
+    document.getElementById("progressFill").style.width =
+        `${percentage}%`;
+
+    document.getElementById("progressText").textContent =
+        `${completed} of ${total} tasks completed`;
+
+    // Update Accessibility Attribute
+
+    document.getElementById("taskProgress").setAttribute(
+        "aria-valuenow",
+        String(percentage)
+    );
 }
+
 
 // Monitor Authentication State
 supabaseClient.auth.onAuthStateChange((event, session) => {

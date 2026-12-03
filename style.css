@@ -837,3 +837,542 @@ body.dark-mode .deadline-completed {
     color: #86efac;
 }
 
+
+
+/* Task Header and Priority Badges */
+
+.task-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.task-title {
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Priority Badge Design */
+
+.priority-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* High Priority */
+
+.priority-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Medium Priority */
+
+.priority-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Low Priority */
+
+.priority-low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Dark Mode Priority Badges */
+
+body.dark-mode .priority-high {
+    background: #450a0a;
+    color: #fca5a5;
+}
+
+body.dark-mode .priority-medium {
+    background: #422006;
+    color: #fde68a;
+}
+
+body.dark-mode .priority-low {
+    background: #052e16;
+    color: #86efac;
+}
+
+
+/* Task Completion Progress Card */
+
+.progress-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.progress-header h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #1e293b;
+}
+
+#progressPercentage {
+    font-size: 24px;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+/* Progress Bar Track */
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Animated Progress Fill */
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, #22c55e, #16a34a
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#progressText {
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Dark Mode Progress Card */
+
+body.dark-mode .progress-card {
+    background: #1e293b;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .progress-header h3 {
+    color: #f1f5f9;
+}
+
+body.dark-mode #progressPercentage {
+    color: #4ade80;
+}
+
+body.dark-mode .progress-track {
+    background: #334155;
+}
+
+body.dark-mode #progressText {
+    color: #94a3b8;
+}
+
+/* Mobile Progress Card */
+
+@media (max-width: 768px) {
+    .progress-card {
+        padding: 18px;
+    }
+
+    .progress-header h3 {
+        font-size: 15px;
+    }
+
+    #progressPercentage {
+        font-size: 20px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .progress-fill {
+        transition: none;
+    }
+}
+
+/* Professional Dashboard Statistics */
+
+.stats .card {
+    position: relative;
+    padding: 24px;
+    border-radius: 14px;
+    border-top: 4px solid var(--stat-color);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.stats .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+}
+
+/* Individual Card Colours */
+
+.stat-total {
+    --stat-color: #2563eb;
+    --stat-background: #dbeafe;
+}
+
+.stat-completed {
+    --stat-color: #16a34a;
+    --stat-background: #dcfce7;
+}
+
+.stat-pending {
+    --stat-color: #d97706;
+    --stat-background: #fef3c7;
+}
+
+/* Statistics Icons */
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--stat-background);
+    color: var(--stat-color);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* Statistics Numbers */
+
+.stats .card h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--stat-color);
+    margin: 0 0 8px;
+}
+
+/* Statistics Labels */
+
+.stats .stat-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.stat-description {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Dark Mode Statistics Cards */
+
+body.dark-mode .stat-total {
+    --stat-color: #60a5fa;
+    --stat-background: #172554;
+}
+
+body.dark-mode .stat-completed {
+    --stat-color: #4ade80;
+    --stat-background: #052e16;
+}
+
+body.dark-mode .stat-pending {
+    --stat-color: #fbbf24;
+    --stat-background: #422006;
+}
+
+body.dark-mode .stats .card h2 {
+    color: var(--stat-color);
+}
+
+body.dark-mode .stats .stat-label {
+    color: #f1f5f9;
+}
+
+body.dark-mode .stat-description {
+    color: #94a3b8;
+}
+
+body.dark-mode .stats .card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Mobile Statistics Cards */
+
+@media (max-width: 768px) {
+    .stats .card {
+        padding: 18px;
+    }
+
+    .stats .card h2 {
+        font-size: 26px;
+    }
+
+    .stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .stats .card {
+        transition: none;
+    }
+
+    .stats .card:hover {
+        transform: none;
+    }
+}
+
+/* Professional Task Card Design */
+
+#taskList .task-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border-left: 5px solid #94a3b8;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#taskList .task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* Priority Borders */
+
+#taskList .task-priority-high {
+    border-left-color: #ef4444;
+}
+
+#taskList .task-priority-medium {
+    border-left-color: #f59e0b;
+}
+
+#taskList .task-priority-low {
+    border-left-color: #22c55e;
+}
+
+/* Task Content */
+
+.task-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.completed-title {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+#taskList .task-completed {
+    border-left-color: #94a3b8;
+}
+
+/* Task Action Buttons */
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#taskList .task-action-btn {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #ffffff;
+    white-space: nowrap;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+#taskList .task-action-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Done Button */
+
+#taskList .done-btn {
+    background: #16a34a;
+}
+
+#taskList .done-btn:hover {
+    background: #15803d;
+}
+
+/* Undo Button */
+
+#taskList .undo-btn {
+    background: #64748b;
+}
+
+#taskList .undo-btn:hover {
+    background: #475569;
+}
+
+/* Edit Button */
+
+#taskList .edit-btn {
+    background: #b45309;
+}
+
+#taskList .edit-btn:hover {
+    background: #92400e;
+}
+
+/* Delete Button */
+
+#taskList .delete-btn {
+    background: #dc2626;
+}
+
+#taskList .delete-btn:hover {
+    background: #b91c1c;
+}
+/* Dark Mode Professional Task Cards */
+
+body.dark-mode #taskList .task-card {
+    background: #1e293b;
+    color: #f1f5f9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode #taskList .task-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .completed-title {
+    color: #94a3b8;
+}
+
+body.dark-mode #taskList .task-completed {
+    border-left-color: #64748b;
+}
+
+/* Dark Mode Action Buttons */
+
+body.dark-mode #taskList .done-btn {
+    background: #15803d;
+}
+
+body.dark-mode #taskList .undo-btn {
+    background: #475569;
+}
+
+body.dark-mode #taskList .edit-btn {
+    background: #b45309;
+}
+
+body.dark-mode #taskList .delete-btn {
+    background: #b91c1c;
+}
+/* Mobile Professional Task Cards */
+
+@media (max-width: 768px) {
+
+    #taskList .task-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding: 16px;
+    }
+
+    .task-content {
+        width: 100%;
+    }
+
+    .task-actions {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+    }
+
+    #taskList .task-action-btn {
+        flex: 1;
+        min-height: 44px;
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    #taskList .task-card:hover {
+        transform: none;
+    }
+
+    .task-title {
+        font-size: 15px;
+    }
+}
+
+/* Final Task Card Styling Fix */
+
+#taskList li.task-card.task-priority-high {
+    border-left: 5px solid #ef4444;
+}
+
+#taskList li.task-card.task-priority-medium {
+    border-left: 5px solid #f59e0b;
+}
+
+#taskList li.task-card.task-priority-low {
+    border-left: 5px solid #22c55e;
+}
+
+#taskList li.task-card.task-completed {
+    border-left: 5px solid #94a3b8;
+}
+
+/* Final Action Button Colours */
+
+#taskList li button.done-btn {
+    background: #16a34a !important;
+}
+
+#taskList li button.undo-btn {
+    background: #64748b !important;
+}
+
+#taskList li button.edit-btn {
+    background: #b45309 !important;
+}
+
+#taskList li button.delete-btn {
+    background: #dc2626 !important;
+}
