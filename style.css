@@ -479,3 +479,82 @@ button:disabled {
     }
 }
 
+/* Task Search and Filters */
+
+.task-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+#searchTask {
+    flex: 1;
+    min-width: 180px;
+    background: white;
+    font-size: 15px;
+}
+
+#searchTask:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+#filterPriority,
+#filterStatus {
+    background: white;
+    color: #1e293b;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#resetFilters {
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: bold;
+}
+
+#resetFilters:hover {
+    background: #cbd5e1;
+}
+
+#filterResults {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* Empty Search Results */
+
+#taskList .empty-state {
+    display: block;
+    text-align: center;
+    padding: 30px 15px;
+    color: #64748b;
+    background: white;
+    border-radius: 12px;
+}
+
+/* Mobile Search and Filters */
+
+@media (max-width: 768px) {
+
+    .task-filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    #searchTask,
+    #filterPriority,
+    #filterStatus,
+    #resetFilters {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        font-size: 16px;
+    }
+}
+

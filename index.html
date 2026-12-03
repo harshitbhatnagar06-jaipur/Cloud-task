@@ -91,6 +91,42 @@
 
         <section>
             <h2>My Tasks</h2>
+
+<!-- Task Search and Filters -->
+
+<div class="task-filters">
+
+    <input
+        type="search"
+        id="searchTask"
+        placeholder="Search tasks..."
+        aria-label="Search tasks"
+    >
+
+    <select id="filterPriority" aria-label="Filter by priority">
+        <option value="All">All Priorities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+    </select>
+
+    <select id="filterStatus" aria-label="Filter by status">
+        <option value="All">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Completed">Completed</option>
+    </select>
+
+    <button
+        type="button"
+        id="resetFilters"
+    >
+        Reset Filters
+    </button>
+
+</div>
+
+<p id="filterResults" role="status"></p>
+
             <ul id="taskList"></ul>
         </section>
 

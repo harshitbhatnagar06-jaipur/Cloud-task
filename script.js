@@ -442,12 +442,63 @@ async function saveEditedTask(event) {
     }
 }
 
+// Search and Filter Tasks
+function getFilteredTasks() {
+    const search = document
+        .getElementById("searchTask")
+        .value.trim().toLowerCase();
+
+    const priority = document
+        .getElementById("filterPriority").value;
+
+    const status = document
+        .getElementById("filterStatus").value;
+
+    return tasks.filter(task => {
+
+        const matchesSearch = task.task_name
+            .toLowerCase().includes(search);
+
+        const matchesPriority =
+            priority === "All" ||
+            task.priority === priority;
+
+        const matchesStatus =
+            status === "All" ||
+            (status === "Completed" && task.completed) ||
+            (status === "Pending" && !task.completed);
+
+        return matchesSearch &&
+               matchesPriority &&
+               matchesStatus;
+    });
+}
+
 // Display Tasks Safely
 function renderTasks() {
     const taskList = document.getElementById("taskList");
     taskList.replaceChildren();
 
-    tasks.forEach(task => {
+    const filteredTasks = getFilteredTasks();
+
+// Display Filter Results
+document.getElementById("filterResults").textContent =
+    `Showing ${filteredTasks.length} of ${tasks.length} tasks`;
+
+// Display Empty Results Message
+if (filteredTasks.length === 0) {
+    const emptyMessage = document.createElement("li");
+
+    emptyMessage.className = "empty-state";
+
+    emptyMessage.textContent = tasks.length === 0
+        ? "No tasks yet. Add your first task!"
+        : "No matching tasks found. Try changing your filters.";
+
+    taskList.appendChild(emptyMessage);
+}
+
+    filteredTasks.forEach(task => {
         const li = document.createElement("li");
         const name = document.createElement("span");
 
@@ -517,3 +568,28 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 // Handle Edit Task Form Submission
 document.getElementById("editTaskForm")
     .addEventListener("submit", saveEditedTask);
+
+// Search and Filter Event Listeners
+
+document.getElementById("searchTask")
+    .addEventListener("input", renderTasks);
+
+document.getElementById("filterPriority")
+    .addEventListener("change", renderTasks);
+
+document.getElementById("filterStatus")
+    .addEventListener("change", renderTasks);
+
+// Reset All Task Filters
+
+document.getElementById("resetFilters")
+    .addEventListener("click", () => {
+
+        document.getElementById("searchTask").value = "";
+
+        document.getElementById("filterPriority").value = "All";
+
+        document.getElementById("filterStatus").value = "All";
+
+        renderTasks();
+    });
