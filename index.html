@@ -175,7 +175,119 @@
     </p>
 
 </section>
+<!-- Productivity Analytics Dashboard -->
 
+<section class="analytics-card">
+
+    <h2>Productivity Analytics</h2>
+
+    <p class="analytics-description">
+        Track your performance and task distribution.
+    </p>
+
+    <div class="analytics-summary">
+
+        <div class="analytics-metric">
+            <span>Completion Rate</span>
+            <h3 id="analyticsCompletion">0%</h3>
+        </div>
+
+        <div class="analytics-metric">
+            <span>Overdue Tasks</span>
+            <h3 id="analyticsOverdue">0</h3>
+        </div>
+
+    </div>
+
+    <div class="analytics-grid">
+
+        <!-- Task Distribution -->
+
+        <div class="analytics-panel">
+
+            <h3>Task Distribution</h3>
+
+            <div class="analytics-donut"
+                 id="analyticsDonut">
+
+                <div class="donut-center">
+                    <strong id="analyticsTotal">0</strong>
+                    <span>Total Tasks</span>
+                </div>
+
+            </div>
+
+            <div class="analytics-legend">
+
+                <p>Completed:
+                    <strong id="analyticsCompleted">0</strong>
+                </p>
+
+                <p>Pending (Not Overdue):
+                    <strong id="analyticsPending">0</strong>
+                </p>
+
+                <p>Overdue:
+                    <strong id="analyticsOverdueCount">0</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Priority Distribution -->
+
+        <div class="analytics-panel">
+
+            <h3>Tasks by Priority</h3>
+
+            <div class="priority-chart-row">
+
+                <p>High
+                    <strong id="analyticsHigh">0</strong>
+                </p>
+
+                <div class="analytics-track">
+                    <div id="highPriorityBar"
+                         class="analytics-bar high-bar">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="priority-chart-row">
+
+                <p>Medium
+                    <strong id="analyticsMedium">0</strong>
+                </p>
+
+                <div class="analytics-track">
+                    <div id="mediumPriorityBar"
+                         class="analytics-bar medium-bar">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="priority-chart-row">
+
+                <p>Low
+                    <strong id="analyticsLow">0</strong>
+                </p>
+
+                <div class="analytics-track">
+                    <div id="lowPriorityBar"
+                         class="analytics-bar low-bar">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
         <section>
             <h2>My Tasks</h2>
 

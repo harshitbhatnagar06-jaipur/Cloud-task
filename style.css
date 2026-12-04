@@ -1376,3 +1376,297 @@ body.dark-mode #taskList .delete-btn {
 #taskList li button.delete-btn {
     background: #dc2626 !important;
 }
+
+/* Productivity Analytics Dashboard */
+
+.analytics-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.analytics-card h2 {
+    margin-bottom: 8px;
+    color: #1e293b;
+    font-size: 22px;
+}
+
+.analytics-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* Analytics Summary Cards */
+
+.analytics-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.analytics-metric {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.analytics-metric span {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.analytics-metric h3 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+#analyticsCompletion {
+    color: #16a34a;
+}
+
+#analyticsOverdue {
+    color: #dc2626;
+}
+
+/* Analytics Chart Layout */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.analytics-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.analytics-panel h3 {
+    font-size: 17px;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+/* Analytics Donut Chart */
+
+.analytics-donut {
+    width: 180px;
+    height: 180px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-center {
+    width: 72%;
+    height: 72%;
+    border-radius: 50%;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-center strong {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.donut-center span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Analytics Chart Legend */
+
+.analytics-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.analytics-legend p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.analytics-legend strong {
+    margin-left: auto;
+}
+
+.analytics-legend p::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.analytics-legend p:nth-child(1)::before {
+    background: #16a34a;
+}
+
+.analytics-legend p:nth-child(2)::before {
+    background: #f59e0b;
+}
+
+.analytics-legend p:nth-child(3)::before {
+    background: #ef4444;
+}
+
+/* Priority Distribution Chart */
+
+.priority-chart-row {
+    margin-bottom: 24px;
+}
+
+.priority-chart-row p {
+    display: flex;
+    justify-content: space-between;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.analytics-track {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.analytics-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.high-bar {
+    background: #ef4444;
+}
+
+.medium-bar {
+    background: #f59e0b;
+}
+
+.low-bar {
+    background: #16a34a;
+}
+
+/* Dark Mode Productivity Analytics */
+
+body.dark-mode .analytics-card {
+    background: #1e293b;
+}
+
+body.dark-mode .analytics-card h2,
+body.dark-mode .analytics-panel h3,
+body.dark-mode .donut-center strong {
+    color: #f1f5f9;
+}
+
+body.dark-mode .analytics-description,
+body.dark-mode .analytics-metric span,
+body.dark-mode .donut-center span,
+body.dark-mode .analytics-legend p,
+body.dark-mode .priority-chart-row p {
+    color: #94a3b8;
+}
+
+body.dark-mode .analytics-metric,
+body.dark-mode .analytics-panel {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+body.dark-mode .donut-center {
+    background: #0f172a;
+}
+
+body.dark-mode .analytics-track {
+    background: #334155;
+}
+
+body.dark-mode #analyticsCompletion {
+    color: #4ade80;
+}
+
+body.dark-mode #analyticsOverdue {
+    color: #f87171;
+}
+
+/* Mobile Productivity Analytics */
+
+@media (max-width: 768px) {
+
+    .analytics-card {
+        padding: 18px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .analytics-summary {
+        gap: 12px;
+    }
+
+    .analytics-metric {
+        padding: 15px;
+    }
+
+    .analytics-metric h3 {
+        font-size: 24px;
+    }
+
+    .analytics-panel {
+        padding: 16px;
+    }
+
+    .analytics-donut {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .analytics-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-card h2 {
+        font-size: 19px;
+    }
+}
+
+/* Dark Mode Empty Donut Chart */
+
+body.dark-mode .analytics-donut {
+    background: #334155;
+}

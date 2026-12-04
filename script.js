@@ -742,7 +742,112 @@ function updateStats() {
         "aria-valuenow",
         String(percentage)
     );
+    updateAnalytics();
 }
+// Productivity Analytics Calculations
+
+function updateAnalytics() {
+
+    const total = tasks.length;
+
+    const completed = tasks.filter(
+        task => task.completed
+    ).length;
+
+    const overdue = tasks.filter(task =>
+        !task.completed &&
+        getDeadlineStatus(task)?.className === "deadline-overdue"
+    ).length;
+
+    const pending = total - completed - overdue;
+
+    const completionRate = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    // Update Analytics Summary
+
+    document.getElementById("analyticsCompletion").textContent =
+        `${completionRate}%`;
+
+    document.getElementById("analyticsOverdue").textContent =
+        overdue;
+
+    // Update Task Distribution
+
+    document.getElementById("analyticsTotal").textContent =
+        total;
+
+    document.getElementById("analyticsCompleted").textContent =
+        completed;
+
+    document.getElementById("analyticsPending").textContent =
+        pending;
+
+    document.getElementById("analyticsOverdueCount").textContent =
+        overdue;
+    // Dynamic Donut Chart
+
+    const donut = document.getElementById("analyticsDonut");
+
+    if (total === 0) {
+
+        donut.style.background = "";
+
+    } else {
+
+        const completedPercent = (completed / total) * 100;
+
+        const pendingPercent = (pending / total) * 100;
+
+        const pendingEnd = completedPercent + pendingPercent;
+
+        donut.style.background = `conic-gradient(
+            #16a34a 0% ${completedPercent}%,
+            #f59e0b ${completedPercent}% ${pendingEnd}%,
+            #ef4444 ${pendingEnd}% 100%
+        )`;
+
+    }
+    // Priority Distribution Calculations
+
+    const high = tasks.filter(
+        task => task.priority === "High"
+    ).length;
+
+    const medium = tasks.filter(
+        task => task.priority === "Medium"
+    ).length;
+
+    const low = tasks.filter(
+        task => task.priority === "Low"
+    ).length;
+
+    // Update Priority Counts
+
+    document.getElementById("analyticsHigh").textContent = high;
+
+    document.getElementById("analyticsMedium").textContent = medium;
+
+    document.getElementById("analyticsLow").textContent = low;
+
+    // Calculate Priority Percentages
+
+    const highPercent = total === 0 ? 0 : (high / total) * 100;
+
+    const mediumPercent = total === 0 ? 0 : (medium / total) * 100;
+
+    const lowPercent = total === 0 ? 0 : (low / total) * 100;
+
+    // Update Priority Bars
+
+    document.getElementById("highPriorityBar").style.width = `${highPercent}%`;
+
+document.getElementById("mediumPriorityBar").style.width = `${mediumPercent}%`;
+
+document.getElementById("lowPriorityBar").style.width = `${lowPercent}%`;
+}
+
 
 
 // Monitor Authentication State
