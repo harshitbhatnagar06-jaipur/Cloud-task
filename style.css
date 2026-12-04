@@ -1670,3 +1670,504 @@ body.dark-mode #analyticsOverdue {
 body.dark-mode .analytics-donut {
     background: #334155;
 }
+
+
+/* Premium Login Page - CloudTask V1.1 */
+
+#authSection.premium-auth {
+    width: 94%;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0;
+}
+
+#authSection .auth-layout {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    min-height: 680px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* Left Login Panel */
+
+#authSection .auth-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px 40px;
+}
+
+#authSection .auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+#authSection .brand-icon {
+    color: #2563eb;
+    font-size: 32px;
+}
+
+/* Right Promotional Panel */
+
+#authSection .auth-right {
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        #2563eb,
+        #1d4ed8,
+        #1e40af
+    );
+    border-radius: 18px;
+    overflow: hidden;
+    min-width: 0;
+    color: #ffffff;
+}
+
+
+/* Premium Login Form Styling */
+
+#authSection .auth-box {
+    width: 100%;
+    max-width: 420px;
+    margin: 35px auto;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    text-align: left;
+}
+
+#authSection .auth-box h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+#authSection .auth-box h2 span {
+    color: #2563eb;
+}
+
+#authSection .auth-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Input Labels */
+
+#authSection .auth-box label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+/* Premium Input Fields */
+
+#authSection .auth-box input {
+    width: 100%;
+    height: 50px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#authSection .auth-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+#authSection .auth-box input::placeholder {
+    color: #94a3b8;
+}
+
+/* Authentication Footer */
+
+#authSection .auth-footer {
+    font-size: 12px;
+    color: #94a3b8;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Premium Authentication Buttons */
+
+#authSection .auth-box button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    margin: 0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Sign In Button */
+
+#authSection .premium-login-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+#authSection .premium-login-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Authentication Divider */
+
+#authSection .auth-divider {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    margin: 24px 0 12px;
+}
+
+/* Create Account Button */
+
+#authSection .premium-signup-btn {
+    background: transparent;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+}
+
+#authSection .premium-signup-btn:hover {
+    background: #eff6ff;
+}
+
+/* Resend Verification Button */
+
+#authSection .premium-resend-btn {
+    background: transparent;
+    color: #2563eb;
+    border: none;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+#authSection .premium-resend-btn:hover {
+    background: transparent;
+    text-decoration: underline;
+}
+
+/* Disabled Button State */
+
+#authSection .auth-box button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Authentication Messages */
+
+#authSection #authMessage {
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+/* Premium Promotional Panel Styling */
+
+#authSection .auth-right {
+    min-height: 680px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Decorative Background Pattern */
+
+#authSection .auth-pattern {
+    position: absolute;
+    inset: 0;
+    background: repeating-radial-gradient(
+        ellipse at top right,
+        transparent 0px,
+        transparent 28px,
+        rgba(255, 255, 255, 0.06) 29px,
+        transparent 31px
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Promotional Content */
+
+#authSection .promo-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 55px 30px 0;
+}
+
+#authSection .promo-content h2 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+#authSection .promo-content p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #dbeafe;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* Decorative Indicator Dots */
+
+#authSection .promo-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 20px;
+}
+
+#authSection .promo-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+#authSection .promo-dots span.active {
+    width: 28px;
+    background: #ffffff;
+}
+
+/* Tilted Dashboard Preview */
+
+#authSection .dashboard-preview {
+    position: absolute;
+    top: 300px;
+    left: 14%;
+    width: 95%;
+    transform: rotate(12deg);
+    transform-origin: top left;
+    z-index: 1;
+}
+
+#authSection .dashboard-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Premium Login Page Dark Mode */
+
+body.dark-mode #authSection .auth-layout {
+    background: #1e293b;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode #authSection .auth-brand {
+    color: #f1f5f9;
+}
+
+body.dark-mode #authSection .brand-icon {
+    color: #60a5fa;
+}
+
+body.dark-mode #authSection .auth-box {
+    background: transparent;
+}
+
+body.dark-mode #authSection .auth-box h2 {
+    color: #f1f5f9;
+}
+
+body.dark-mode #authSection .auth-box h2 span {
+    color: #60a5fa;
+}
+
+body.dark-mode #authSection .auth-subtitle,
+body.dark-mode #authSection .auth-divider,
+body.dark-mode #authSection .auth-footer {
+    color: #94a3b8;
+}
+
+body.dark-mode #authSection .auth-box label {
+    color: #cbd5e1;
+}
+
+body.dark-mode #authSection .auth-box input {
+    background: #0f172a;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+body.dark-mode #authSection .auth-box input:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.15);
+}
+
+body.dark-mode #authSection .premium-signup-btn {
+    background: transparent;
+    color: #60a5fa;
+    border-color: #60a5fa;
+}
+
+body.dark-mode #authSection .premium-signup-btn:hover {
+    background: rgba(96, 165, 250, 0.1);
+}
+
+body.dark-mode #authSection .premium-resend-btn {
+    color: #60a5fa;
+    background: transparent;
+}
+
+/* Premium Login Page - Mobile Responsiveness */
+
+@media (max-width: 1024px) {
+
+    #authSection .auth-left {
+        padding: 25px;
+    }
+
+    #authSection .promo-content h2 {
+        font-size: 26px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    #authSection.premium-auth {
+        width: 94%;
+        margin: 70px auto 20px;
+    }
+
+    #authSection .auth-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 12px;
+    }
+
+    #authSection .auth-right {
+        display: none;
+    }
+
+    #authSection .auth-left {
+        padding: 25px 20px;
+        min-width: 0;
+    }
+
+    #authSection .auth-box {
+        margin: 40px auto;
+    }
+
+    #authSection .auth-box h2 {
+        font-size: 26px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #authSection .auth-left {
+        padding: 20px 12px;
+    }
+
+    #authSection .auth-box h2 {
+        font-size: 23px;
+    }
+
+    #authSection .auth-brand {
+        font-size: 22px;
+    }
+
+    #authSection .auth-box input {
+        font-size: 16px;
+    }
+
+    #authSection .auth-footer {
+        font-size: 11px;
+    }
+
+}
+
+/* Premium Mobile Login Redesign */
+
+@media (max-width: 768px) {
+
+    #authSection .auth-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #authSection .auth-right {
+        display: block;
+        order: -1;
+       min-height: 340px;
+height: 340px;
+        border-radius: 16px;
+    }
+
+    #authSection .promo-content {
+        padding: 24px 15px 0;
+    }
+
+    #authSection .promo-content h2 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    #authSection .promo-content p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    #authSection .promo-dots {
+        margin-top: 12px;
+    }
+
+    #authSection .dashboard-preview {
+    top: 165px;
+    left: 10%;
+    width: 85%;
+    transform: rotate(8deg);
+}
+
+    #authSection .auth-left {
+        padding: 20px 15px;
+    }
+
+    #authSection .auth-box {
+        margin: 25px auto;
+    }
+
+    #authSection .auth-footer {
+        margin-top: 10px;
+    }
+}

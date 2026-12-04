@@ -27,30 +27,114 @@
     🌙 Dark Mode
 </button>
 
-    <!-- Authentication Section -->
-    <div class="container" id="authSection">
-        <h1>CloudTask ☁️</h1>
-        <p>Organize your tasks securely in the cloud.</p>
+   
+<!-- Premium Authentication Section -->
 
-        <div class="auth-box">
-            <h2>Welcome to CloudTask</h2>
+<div class="container premium-auth" id="authSection">
 
-            <input type="email" id="email"
-                placeholder="Enter your email">
+    <div class="auth-layout">
 
-            <input type="password" id="password"
-                placeholder="Enter your password">
+        <!-- Left Login Panel -->
 
-            <button onclick="login()">Login</button>
+        <div class="auth-left">
 
-            <button onclick="signup()">Create Account</button>
-            <button onclick="resendVerification()">
-    Resend Verification Email
-</button>
+            <div class="auth-brand">
+                <span class="brand-icon">☁</span>
+                CloudTask
+            </div>
 
-            <p id="authMessage"></p>
+            <div class="auth-box">
+
+                <h2>
+                    Welcome to <span>CloudTask</span>
+                </h2>
+
+                <p class="auth-subtitle">
+                    Sign in to manage your tasks and productivity.
+                </p>
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email"
+                       autocomplete="email">
+
+                <label for="password">Password</label>
+
+                <input type="password"
+                       id="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password">
+
+                <button class="premium-login-btn"
+                        onclick="login()">
+                    Sign In →
+                </button>
+
+                <p class="auth-divider">
+                    New to CloudTask?
+                </p>
+
+                <button class="premium-signup-btn"
+                        onclick="signup()">
+                    Create Account
+                </button>
+
+                <button class="premium-resend-btn"
+                        onclick="resendVerification()">
+                    Resend Verification Email
+                </button>
+
+                <p id="authMessage" role="status"></p>
+
+            </div>
+
+            <div class="auth-footer">
+                © 2026 CloudTask. All rights reserved.
+            </div>
+
         </div>
+
+        <!-- Right Promotional Panel -->
+
+        <div class="auth-right">
+
+            <div class="auth-pattern"></div>
+
+            <div class="promo-content">
+
+                <h2>
+                    Organize your tasks.<br>
+                    Elevate your productivity.
+                </h2>
+
+                <p>
+                    One powerful workspace for your tasks,
+                    deadlines and productivity insights.
+                </p>
+
+                <div class="promo-dots">
+                    <span class="active"></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+            <div class="dashboard-preview">
+
+                <img src="dashboard-preview.png"
+                     alt="CloudTask productivity dashboard preview">
+
+            </div>
+
+        </div>
+
     </div>
+
+</div>
+
 
     <!-- Task Dashboard -->
     <div class="container" id="dashboard"
